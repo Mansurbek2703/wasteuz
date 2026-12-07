@@ -116,6 +116,19 @@ app.get('/api/tenders/:slug', (req, res) => {
   res.json(item);
 });
 
+// Events
+app.get('/api/events', (req, res) => {
+  const db = readDb();
+  res.json(db.events || []);
+});
+
+app.get('/api/events/:id', (req, res) => {
+  const db = readDb();
+  const item = (db.events || []).find(e => e.id === req.params.id);
+  if (!item) return res.status(404).json({ error: 'Event not found' });
+  res.json(item);
+});
+
 // Contact message submission
 app.post('/api/contact', (req, res) => {
   const { name, email, institution, subject, message } = req.body;
