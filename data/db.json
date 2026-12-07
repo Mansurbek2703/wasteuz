@@ -450,6 +450,24 @@
   "tenders": [],
   "events": [
     {
+      "id": "event-online-meeting-2026-10-06",
+      "title": "The First Online Meeting of the WASTE UZ Project Took Place!",
+      "titleUz": "WASTE UZ loyihasining birinchi onlayn uchrashuvi bo'lib o'tdi!",
+      "date": "2026-10-06",
+      "time": "Online Consortium Meeting (Zoom)",
+      "location": "Uzbekistan, Spain & Türkiye (Online)",
+      "type": "Consortium Meeting",
+      "images": [
+        "/events/online-meeting-1.jpg",
+        "/events/online-meeting-2.jpg",
+        "/events/online-meeting-3.jpg",
+        "/events/online-meeting-4.jpg",
+        "/events/online-meeting-5.jpg"
+      ],
+      "description": "On 6 October 2026, the first online meeting of the international WASTE UZ project was successfully held, bringing together representatives of partner universities and organisations from Uzbekistan, Spain, and Türkiye. During the meeting, participants introduced themselves, discussed the project's main objectives and activities, exchanged ideas, and agreed on the next steps for effective project implementation.\n\nKey topics included:\n🔹 Planning activities within the project's Work Packages;\n🔹 Preparation and signing of the Consortium Agreement;\n🔹 Distribution of responsibilities and coordination among partners;\n🔹 Preparation for the Kick-off Meeting, scheduled for January 2027;\n🔹 Strengthening cooperation with local policymakers and relevant companies.\n\nThe partners also agreed to establish dedicated working groups, create a shared Google Drive platform for exchanging project materials, and maintain regular communication to monitor progress.\nThis first meeting marked an important milestone in launching the project and strengthening international cooperation towards achieving its objectives.\n\n🤝 Together towards sustainable solutions, knowledge exchange, and meaningful impact!",
+      "descriptionUz": "2026-yil 6-oktabr kuni O'zbekiston, Ispaniya va Turkiyaning hamkor universitetlari hamda tashkilotlari vakillarini birlashtirgan xalqaro WASTE UZ loyihasining birinchi onlayn uchrashuvi muvaffaqiyatli o'tkazildi. Uchrashuv davomida ishtirokchilar o'zaro tanishib, loyihaning asosiy maqsad va faoliyatlarini muhokama qildilar, fikr almashdilar hamda loyihani samarali amalga oshirish bo'yicha keyingi qadamlarni kelishib oldilar.\n\nAsosiy muhokama mavzulari:\n🔹 Loyihaning Ish paketlari (Work Packages) doirasidagi faoliyatlarni rejalashtirish;\n🔹 Konsorsium shartnomasini (Consortium Agreement) tayyorlash va imzolash;\n🔹 Hamkorlar o'rtasida vazifalarni taqsimlash va muvofiqlashtirish;\n🔹 2027-yil yanvar oyiga rejalashtirilgan Boshlang'ich uchrashuvga (Kick-off Meeting) tayyorgarlik;\n🔹 Mahalliy qaror qabul qiluvchilar va tegishli korxonalar bilan hamkorlikni mustahkamlash.\n\nHamkorlar shuningdek alohida ishchi guruhlar tuzish, loyiha materiallarini almashish uchun umumiy Google Drive platformasini yaratish va jarayonni kuzatib borish uchun muntazam aloqani saqlab turishga kelishib oldilar.\nUshbu birinchi uchrashuv loyihani ishga tushirish va uning maqsadlariga erishish yo'lida xalqaro hamkorlikni mustahkamlashda muhim bosqich bo'ldi.\n\n🤝 Barqaror yechimlar, bilim almashinuvi va samarali natijalar sari birgalikda!"
+    },
+    {
       "id": "event-1",
       "title": "Consortium Kick-off & Steering Committee Meeting",
       "titleUz": "Boshlang'ich konsorsium va boshqaruv qo'mitasi uchrashuvi",
