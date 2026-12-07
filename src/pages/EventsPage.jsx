@@ -100,34 +100,101 @@ export default function EventsPage({ t, lang }) {
                   }`}
                 >
                   {hasGallery ? (
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-                      {/* Left: Photo Gallery */}
-                      <div className="lg:col-span-5 space-y-3">
-                        <div
-                          onClick={() => openLightbox(evtImages, activeIdx, titleText)}
-                          className="relative aspect-video w-full rounded-2xl overflow-hidden bg-slate-900 border-2 border-emerald-500/25 cursor-pointer group"
-                        >
+                    <div className="flex flex-col space-y-6 sm:space-y-8">
+                      {/* 1. Event Header (Date, Meta, Title) */}
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-emerald-100">
+                        <div className="flex items-start gap-3.5 sm:gap-4">
+                          <div className="flex flex-col items-center justify-center w-14 h-16 sm:w-16 sm:h-18 rounded-2xl bg-emerald-50 text-[#1b6b37] border border-emerald-200 flex-shrink-0">
+                            <span className="text-xl sm:text-2xl font-black leading-none">{day}</span>
+                            <span className="text-[11px] font-bold uppercase tracking-wider mt-0.5">{month}</span>
+                          </div>
+                          <div className="space-y-1.5">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#1b6b37] border border-emerald-200 text-[11px] font-bold">
+                                {evt.type}
+                              </span>
+                              <span className="text-xs text-slate-400 font-mono">{evt.date}</span>
+                            </div>
+                            <h2 className="font-black text-xl sm:text-2xl lg:text-3xl text-slate-900 leading-snug">
+                              {titleText}
+                            </h2>
+                            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm text-slate-500 font-medium pt-0.5">
+                              <span className="flex items-center gap-1.5">
+                                <Clock className="w-4 h-4 text-[#1b6b37] flex-shrink-0" />
+                                {evt.time || 'Online'}
+                              </span>
+                              <span className="flex items-center gap-1.5">
+                                <MapPin className="w-4 h-4 text-[#1b6b37] flex-shrink-0" />
+                                {evt.location}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* 2. Large Full-Width Photo Gallery */}
+                      <div className="space-y-3 sm:space-y-4">
+                        <div className="relative w-full aspect-video max-h-[540px] rounded-2xl overflow-hidden bg-slate-950 border-2 border-emerald-500/25 group">
                           <img
                             src={evtImages[activeIdx]}
                             alt={`${titleText} - ${activeIdx + 1}`}
-                            className="w-full h-full object-cover group-hover:scale-102 transition duration-300"
+                            onClick={() => openLightbox(evtImages, activeIdx, titleText)}
+                            className="w-full h-full object-contain sm:object-cover cursor-pointer transition duration-300"
                           />
-                          <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/80 text-white text-[11px] font-bold flex items-center gap-1.5 backdrop-blur-xs">
-                            <Images className="w-3.5 h-3.5 text-emerald-400" />
+
+                          {evtImages.length > 1 && (
+                            <>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setActivePhotoMap((prev) => ({
+                                    ...prev,
+                                    [evt.id]: (activeIdx - 1 + evtImages.length) % evtImages.length
+                                  }));
+                                }}
+                                className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-2 sm:p-3 rounded-full bg-slate-900/75 hover:bg-[#1b6b37] text-white transition shadow-lg"
+                                aria-label="Previous photo"
+                              >
+                                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setActivePhotoMap((prev) => ({
+                                    ...prev,
+                                    [evt.id]: (activeIdx + 1) % evtImages.length
+                                  }));
+                                }}
+                                className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-2 sm:p-3 rounded-full bg-slate-900/75 hover:bg-[#1b6b37] text-white transition shadow-lg"
+                                aria-label="Next photo"
+                              >
+                                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+                              </button>
+                            </>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() => openLightbox(evtImages, activeIdx, titleText)}
+                            className="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-slate-950/80 hover:bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5 backdrop-blur-xs transition"
+                          >
+                            <Images className="w-4 h-4 text-emerald-400" />
                             <span>{activeIdx + 1} / {evtImages.length}</span>
-                          </div>
+                          </button>
                         </div>
 
                         {evtImages.length > 1 && (
-                          <div className="grid grid-cols-5 gap-2">
+                          <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5 sm:gap-3">
                             {evtImages.map((imgSrc, idx) => (
                               <button
                                 key={idx}
                                 type="button"
                                 onClick={() => setActivePhotoMap((prev) => ({ ...prev, [evt.id]: idx }))}
-                                className={`aspect-video rounded-lg overflow-hidden border-2 transition ${
+                                className={`aspect-video rounded-xl overflow-hidden border-2 transition ${
                                   activeIdx === idx
-                                    ? 'border-[#1b6b37] ring-2 ring-[#1b6b37]/25'
+                                    ? 'border-[#1b6b37] ring-2 ring-[#1b6b37]/30 scale-[1.02]'
                                     : 'border-slate-200 opacity-75 hover:opacity-100'
                                 }`}
                               >
@@ -142,54 +209,23 @@ export default function EventsPage({ t, lang }) {
                         )}
                       </div>
 
-                      {/* Right: Event Details */}
-                      <div className="lg:col-span-7 flex flex-col justify-between h-full space-y-4">
-                        <div>
-                          <div className="flex items-start justify-between gap-4 mb-4">
-                            <div className="flex items-center gap-3">
-                              <div className="flex flex-col items-center justify-center w-14 h-16 rounded-2xl bg-emerald-50 text-[#1b6b37] border border-emerald-200 flex-shrink-0">
-                                <span className="text-xl font-black leading-none">{day}</span>
-                                <span className="text-[11px] font-bold uppercase tracking-wider mt-0.5">{month}</span>
-                              </div>
-                              <div>
-                                <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-[#1b6b37] border border-emerald-200 text-[11px] font-bold inline-block mb-1">
-                                  {evt.type}
-                                </span>
-                                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 font-medium">
-                                  <span className="flex items-center gap-1.5">
-                                    <Clock className="w-3.5 h-3.5 text-[#1b6b37]" />
-                                    {evt.time || 'Online'}
-                                  </span>
-                                  <span className="flex items-center gap-1.5">
-                                    <MapPin className="w-3.5 h-3.5 text-[#1b6b37]" />
-                                    {evt.location}
-                                  </span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
+                      {/* 3. Full Description Text */}
+                      <div className="bg-slate-50/70 rounded-2xl p-5 sm:p-7 border border-slate-200/80 text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line">
+                        {descText}
+                      </div>
 
-                          <h2 className="font-black text-xl sm:text-2xl text-slate-900 mb-3 leading-snug">
-                            {titleText}
-                          </h2>
-
-                          <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
-                            {descText}
-                          </div>
-                        </div>
-
-                        <div className="pt-4 border-t border-emerald-100 flex items-center justify-between text-xs">
-                          <span className="text-slate-400 font-mono">{evt.date}</span>
-                          <a
-                            href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(evt.title)}&dates=${evt.date.replace(/-/g, '')}T090000Z/${evt.date.replace(/-/g, '')}T130000Z&details=${encodeURIComponent(evt.description)}&location=${encodeURIComponent(evt.location)}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-bold text-[#1b6b37] hover:underline"
-                          >
-                            <CalendarDays className="w-3.5 h-3.5" />
-                            <span>{lang === 'uz' ? "Kalendarga qo'shish" : "Add to Calendar"}</span>
-                          </a>
-                        </div>
+                      {/* 4. Footer */}
+                      <div className="pt-4 border-t border-emerald-100 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+                        <span className="text-slate-400 font-mono">{evt.date}</span>
+                        <a
+                          href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(evt.title)}&dates=${evt.date.replace(/-/g, '')}T090000Z/${evt.date.replace(/-/g, '')}T130000Z&details=${encodeURIComponent(evt.description)}&location=${encodeURIComponent(evt.location)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-bold text-[#1b6b37] hover:underline"
+                        >
+                          <CalendarDays className="w-4 h-4" />
+                          <span>{lang === 'uz' ? "Kalendarga qo'shish" : "Add to Calendar"}</span>
+                        </a>
                       </div>
                     </div>
                   ) : (
