@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Newspaper, Calendar, User, Search, ArrowRight } from 'lucide-react';
+import { Newspaper, Calendar, User, Search, ArrowRight, Images } from 'lucide-react';
 
 export default function NewsPage({ t, lang, news }) {
   const [filter, setFilter] = useState('All');
@@ -73,14 +73,24 @@ export default function NewsPage({ t, lang, news }) {
                 className="flex flex-col justify-between bg-white rounded-3xl border-2 border-emerald-500/25 overflow-hidden hover:border-[#1b6b37] hover:shadow-lg transition duration-200 group"
               >
                 <div>
-                  <div className="h-48 bg-emerald-50/30 relative overflow-hidden flex items-center justify-center p-4 border-b border-emerald-100">
+                  <div className="h-52 bg-emerald-50/30 relative overflow-hidden flex items-center justify-center border-b border-emerald-100">
                     <img
                       src={item.image || '/logo.jpg'}
                       alt={item.title}
-                      className="h-32 w-auto object-contain group-hover:scale-105 transition duration-300"
+                      className={
+                        !item.image || item.image === '/logo.jpg'
+                          ? 'h-32 w-auto object-contain group-hover:scale-105 transition duration-300'
+                          : 'w-full h-full object-cover group-hover:scale-105 transition duration-300'
+                      }
                     />
-                    <div className="absolute top-3 right-3">
-                      <span className="px-2.5 py-1 rounded-md bg-white text-[#1b6b37] font-bold text-[11px] shadow-xs border border-emerald-200">
+                    <div className="absolute top-3 right-3 flex items-center gap-1.5">
+                      {item.images && item.images.length > 1 && (
+                        <span className="px-2 py-1 rounded-md bg-slate-950/75 text-white font-bold text-[11px] flex items-center gap-1 backdrop-blur-xs">
+                          <Images className="w-3 h-3 text-emerald-400" />
+                          {item.images.length}
+                        </span>
+                      )}
+                      <span className="px-2.5 py-1 rounded-md bg-white/95 text-[#1b6b37] font-bold text-[11px] shadow-xs border border-emerald-200">
                         {item.category}
                       </span>
                     </div>

@@ -95,9 +95,8 @@ export default function EventsPage({ t, lang }) {
               return (
                 <div
                   key={evt.id}
-                  className={`bg-white rounded-3xl p-6 sm:p-7 border-2 border-emerald-500/25 shadow-xs hover:border-[#1b6b37] hover:shadow-md transition duration-200 flex flex-col justify-between ${
-                    hasGallery ? 'md:col-span-2 lg:col-span-3' : ''
-                  }`}
+                  className={`bg-white rounded-3xl p-6 sm:p-7 border-2 border-emerald-500/25 shadow-xs hover:border-[#1b6b37] hover:shadow-md transition duration-200 flex flex-col justify-between ${hasGallery ? 'md:col-span-2 lg:col-span-3' : ''
+                    }`}
                 >
                   {hasGallery ? (
                     <div className="flex flex-col space-y-6 sm:space-y-8">
@@ -192,11 +191,10 @@ export default function EventsPage({ t, lang }) {
                                 key={idx}
                                 type="button"
                                 onClick={() => setActivePhotoMap((prev) => ({ ...prev, [evt.id]: idx }))}
-                                className={`aspect-video rounded-xl overflow-hidden border-2 transition ${
-                                  activeIdx === idx
+                                className={`aspect-video rounded-xl overflow-hidden border-2 transition ${activeIdx === idx
                                     ? 'border-[#1b6b37] ring-2 ring-[#1b6b37]/30 scale-[1.02]'
                                     : 'border-slate-200 opacity-75 hover:opacity-100'
-                                }`}
+                                  }`}
                               >
                                 <img
                                   src={imgSrc}
